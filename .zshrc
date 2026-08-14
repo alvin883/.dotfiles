@@ -222,7 +222,10 @@ alias myv="sudo vnstati -m -o /home/alvinnovian/Documents/data-usage.png"
 
 # deno
 export DENO_INSTALL="/home/alvinnovian/.deno"
-export PATH="$DENO_INSTALL/bin:$PATH"
+case ":$PATH:" in
+  *":$DENO_INSTALL/bin:"*) ;;
+  *) export PATH="$DENO_INSTALL/bin:$PATH" ;;
+esac
 # deno end
 
 # Change FZF default backend with fd (fd-find)
@@ -263,19 +266,35 @@ bindkey '^Z' fancy-ctrl-z
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+case ":$PATH:" in
+  *":$BUN_INSTALL/bin:"*) ;;
+  *) export PATH="$BUN_INSTALL/bin:$PATH" ;;
+esac
+# bun end
 
 # bat catppuccin mocha
 export BAT_THEME="Catppuccin-mocha"
 
 # surrealdb
-export PATH="/home/alvinnovian/.surrealdb:$PATH"
+case ":$PATH:" in
+  *":$HOME/.surrealdb:"*) ;;
+  *) export PATH="$HOME/.surrealdb:$PATH" ;;
+esac
+# surrealdb end
 
 # My bashes (https://github.com/alvin883/my-bashes)
-export PATH=$PATH:$HOME/Documents/my-bashes/
+case ":$PATH:" in
+  *":$HOME/Documents/my-bashes:"*) ;;
+  *) export PATH="$HOME/Documents/my-bashes:$PATH" ;;
+esac
+# end
 
 # Go lang
-export PATH=$PATH:$HOME/go/bin
+case ":$PATH:" in
+  *":$HOME/go/bin:"*) ;;
+  *) export PATH="$HOME/go/bin:$PATH" ;;
+esac
+# end
 
 # GPG
 # see: https://stackoverflow.com/a/55032706/6049731
@@ -284,11 +303,27 @@ export PATH=$PATH:$HOME/go/bin
 export GPG_TTY=$(tty)
 
 # Android
-export ANDROID_HOME=$HOME/Android/Sdk
-export PATH=$PATH:$ANDROID_HOME/emulator
-export PATH=$PATH:$ANDROID_HOME/tools
-export PATH=$PATH:$ANDROID_HOME/tools/bin
-export PATH=$PATH:$ANDROID_HOME/platform-tools
+export ANDROID_HOME="$HOME/Android/Sdk"
+case ":$PATH:" in
+  *":$ANDROID_HOME/emulator:"*) ;;
+  *) export PATH="$ANDROID_HOME/emulator:$PATH" ;;
+esac
+
+case ":$PATH:" in
+  *":$ANDROID_HOME/tools:"*) ;;
+  *) export PATH="$ANDROID_HOME/tools:$PATH" ;;
+esac
+
+case ":$PATH:" in
+  *":$ANDROID_HOME/tools/bin:"*) ;;
+  *) export PATH="$ANDROID_HOME/tools/bin:$PATH" ;;
+esac
+
+case ":$PATH:" in
+  *":$ANDROID_HOME/platform-tools:"*) ;;
+  *) export PATH="$ANDROID_HOME/platform-tools:$PATH" ;;
+esac
+# end android
 
 MY_SESSION_TYPE='normal'
 
